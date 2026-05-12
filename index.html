@@ -3,38 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Message</title>
+    <title>For Danni</title>
     <style>
-        :root {
-            --primary: #ff4d6d;
-            --bg: #0f0f0f;
-        }
-
         body {
-            background-color: var(--bg);
-            color: #fff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            overflow: hidden;
+            padding: 0;
+            background-color: #1a0a0a; /* Dark chocolate/rose background */
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
         }
 
-        /* The "Unexpected" Terminal Look */
-        #terminal {
-            width: 90%;
-            max-width: 500px;
-            background: #000;
-            border: 1px solid #333;
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
             padding: 20px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            z-index: 10;
         }
 
-        .code-text {
-            color: #00ff41;
+        /* The Big Heart Shape */
+        .heart-shape {
+            position: relative;
+            width: 340px;
+            height: 300px;
+            background-color: #d63384; /* Deep Pink/Rose */
+            margin: 0 auto;
+            transform: rotate(-45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(214, 51, 132, 0.4);
+        }
+
+        .heart-shape:before,
+        .heart-shape:after {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 300px;
+            background-color: #d63384;
+            border-radius: 50%;
+        }
+
+        .heart-shape:before {
+            top: -150px;
+            left: 0;
+        }
+
+        .heart-shape:after {
+            top: 0;
+            left: 150px;
+        }
+
+        /* The Message Content */
+        .content {
+            transform: rotate(45deg); /* Correcting the rotation for text */
+            z-index: 10;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 280px;
+        }
+
+        .content h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .content p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn-group {
+            margin-top: 80px; /* Offset because of heart rotation */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            width: 220px;
+            transition: 0.3s;
+        }
+
+        .btn-accept {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-ignore {
+            background-color: transparent;
+            color: #888;
+            border: 1px solid #444;
+            font-size: 0.8rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.05); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="heart-shape">
+        <div class="content">
+            <h2>Hi Danni,</h2>
+            <p>"I know I'm not man of my words, I know I'm being irresponsible and I'm sorry that I broke your trust, I won't expect if you're going to respond to this or not but I want you to know I'm really sorry for my actions."</p>
+            <p class="signature">— I'm Hans sending an apology letter for you po <3</p>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-accept" onclick="respond('accepted')">Apology accepted and reply to the chat</button>
+        <button class="btn-ignore" onclick="respond('ignored')">Never mind</button>
+    </div>
+</div>
+
+<script>
+    function respond(type) {
+        if (type === 'accepted') {
+            alert("Thank you, Danni. I'll be waiting for your chat.");
+        } else {
+            alert("I understand. Thank you for reading it anyway.");
+        }
+    }
+</script>
+
+</body>
+</html>            color: #00ff41;
             font-family: monospace;
             font-size: 0.9rem;
             margin-bottom: 5px;
