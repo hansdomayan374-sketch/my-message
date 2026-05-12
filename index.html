@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System.out.println("Hello");</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41; /* Classic Matrix/Terminal Green */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
 
+        #console {
+            max-width: 600px;
+            text-align: left;
+            border: 1px solid #333;
+            padding: 20px;
+            background: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background: #00ff41;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        button {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00ff41;
+            color: #000;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="console">
+    <div id="typed-text"></div><span class="cursor"></span>
+    
+    <div id="final-message" class="hidden">
+        <br>
+        <p><strong>[STATUS: SUCCESS]</strong></p>
+        <p>I know I’m not always the easiest person to understand, but I hope this code explains what words sometimes can't.</p>
+        <button onclick="alert('Message Sent: Let\'s talk soon?')">Return(True);</button>
+    </div>
+</div>
+
+<script>
+    const text = "> Initializing Heart_Protocol...\n> Loading memories...\n> Error: Emotions.exe has stopped working.\n> Restarting...\n> Compiling apology...\n> Message found: I'm really sorry for everything.";
+    let i = 0;
+    const speed = 50; 
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("typed-text").innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        } else {
+            document.getElementById("final-message").classList.remove("hidden");
+        }
+    }
+
+    window.onload = typeWriter;
+</script>
+
+</body>
+  </html>
