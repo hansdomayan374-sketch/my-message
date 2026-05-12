@@ -3,38 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System.out.println("Hello");</title>
+    <title>System Message</title>
     <style>
-        body {
-            background-color: #0a0a0a;
-            color: #00ff41; /* Classic Matrix/Terminal Green */
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            padding: 20px;
-            text-align: center;
+        :root {
+            --primary: #ff4d6d;
+            --bg: #0f0f0f;
         }
 
-        #console {
-            max-width: 600px;
-            text-align: left;
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* The "Unexpected" Terminal Look */
+        #terminal {
+            width: 90%;
+            max-width: 500px;
+            background: #000;
             border: 1px solid #333;
             padding: 20px;
-            background: #000;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            z-index: 10;
         }
 
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            background: #00ff41;
-            margin-left: 5px;
-            animation: blink 1s infinite;
+        .code-text {
+            color: #00ff41;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
         }
+
+        /* The Heart Animation */
+        .heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 20px;
+            user-select: none;
+            animation: move 4s linear infinite;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* The Sincere Message */
+        #letter {
+            display: none;
+            text-align: center;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: var(--primary); font-size: 1.8rem; }
+        p { line-height: 1.6; font-size: 1.1rem; color: #eee; }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stage 1: The Fake Error -->
+    <div id="terminal">
+        <div id="typed"></div>
+    </div>
+
+    <!-- Stage 2: The Actual Letter -->
+    <div id="letter">
+        <h1>I'm Sorry.</h1>
+        <p>I’ve been thinking a lot, and I realized I handled things the wrong way. I value you more than I know how to put into words, and I hate that I let you down.</p>
+        <p>Can we clear the cache and start fresh? No bugs, just us.</p>
+        <button onclick="startHearts()">I Accept</button>
+    </div>
+
+    <script>
+        const terminalText = [
+            "> RUN apology_v2.exe",
+            "> Searching for the right words...",
+            "> Critical Error: Ego detected.",
+            "> Deleting mistakes...",
+            "> Rebooting system with sincerity...",
+            "> SUCCESS. Opening file..."
+        ];
+
+        let line = 0;
+        const terminalDiv = document.getElementById('typed');
+
+        function typeTerminal() {
+            if (line < terminalText.length) {
+                let p = document.createElement('div');
+                p.className = 'code-text';
+                p.innerHTML = terminalText[line];
+                terminalDiv.appendChild(p);
+                line++;
+                setTimeout(typeTerminal, 800);
+            } else {
+                setTimeout(revealLetter, 1000);
+            }
+        }
+
+        function revealLetter() {
+            document.getElementById('terminal').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        function startHearts() {
+            alert("Thank you for listening. Let's talk soon?");
+        }
+
+        window.onload = typeTerminal;
+    </script>
+</body>
+</html>        }
 
         @keyframes blink { 50% { opacity: 0; } }
 
