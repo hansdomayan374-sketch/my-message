@@ -3,154 +3,361 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Danni</title>
+    <title>danni/send-cute-pics · Pull Request #1</title>
     <style>
+        :root {
+            --bg-color: #0d1117;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --git-green: #238636;
+            --git-green-hover: #2ea043;
+            --git-purple: #a371f7;
+            --accent-pink: #ff7b90;
+        }
+
         body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: #1a0a0a; /* Dark chocolate/rose background */
+            padding: 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            height: 100vh;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            overflow: hidden;
         }
 
         .container {
-            text-align: center;
-            position: relative;
             width: 100%;
-            padding: 20px;
+            max-width: 900px;
         }
 
-        /* The Big Heart Shape */
-        .heart-shape {
-            position: relative;
-            width: 340px;
-            height: 300px;
-            background-color: #d63384; /* Deep Pink/Rose */
-            margin: 0 auto;
-            transform: rotate(-45deg);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: pulse 2s infinite;
-            box-shadow: 0 0 40px rgba(214, 51, 132, 0.4);
+        /* Repository Header */
+        .repo-header {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #58a6ff;
+        }
+        .repo-header a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+        .repo-header .repo-name {
+            font-weight: 600;
+        }
+        .label-public {
+            font-size: 12px;
+            border: 1px solid var(--border-color);
+            padding: 2px 7px;
+            border-radius: 2em;
+            color: var(--text-muted);
+            margin-left: 8px;
+            vertical-align: middle;
         }
 
-        .heart-shape:before,
-        .heart-shape:after {
-            content: "";
-            position: absolute;
-            width: 340px;
-            height: 300px;
-            background-color: #d63384;
-            border-radius: 50%;
+        /* PR Title Area */
+        .pr-title-container {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
         }
-
-        .heart-shape:before {
-            top: -150px;
-            left: 0;
-        }
-
-        .heart-shape:after {
-            top: 0;
-            left: 150px;
-        }
-
-        /* The Message Content */
-        .content {
-            transform: rotate(45deg); /* Correcting the rotation for text */
-            z-index: 10;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            width: 280px;
-        }
-
-        .content h2 {
-            margin: 0 0 10px 0;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-        }
-
-        .content p {
-            font-size: 0.9rem;
-            line-height: 1.4;
-            margin-bottom: 10px;
+        .pr-title {
+            font-size: 32px;
             font-weight: 400;
+            margin: 0 0 8px 0;
+        }
+        .pr-title span {
+            color: var(--text-muted);
+            font-weight: 300;
         }
 
-        .signature {
-            font-style: italic;
-            font-size: 0.8rem;
-            opacity: 0.9;
+        /* Badge Status */
+        .status-badge {
+            background-color: rgba(163, 113, 247, 0.15);
+            color: var(--git-purple);
+            border: 1px solid rgba(163, 113, 247, 0.4);
+            padding: 5px 12px;
+            border-radius: 2em;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-meta {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Main Content Split Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Timeline / Conversation Thread */
+        .timeline-item {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #161b22;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .timeline-header {
+            background-color: #161b22;
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .timeline-header strong {
+            color: var(--text-main);
+        }
+
+        .timeline-body {
+            padding: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Merge Box (Action Area) */
+        .merge-box {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #161b22;
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .merge-icon {
+            background-color: rgba(163, 113, 247, 0.15);
+            border: 1px solid rgba(163, 113, 247, 0.3);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .merge-icon svg {
+            fill: var(--git-purple);
+        }
+
+        .merge-message h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .merge-message p {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         /* Buttons */
-        .btn-group {
-            margin-top: 80px; /* Offset because of heart rotation */
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
-
-        button {
-            padding: 12px 30px;
-            border-radius: 25px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            width: 220px;
-            transition: 0.3s;
-        }
-
-        .btn-accept {
-            background-color: #ff4d6d;
+        .btn-merge {
+            background-color: var(--git-green);
             color: white;
-            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            padding: 6px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-merge:hover {
+            background-color: var(--git-green-hover);
         }
 
-        .btn-ignore {
-            background-color: transparent;
-            color: #888;
-            border: 1px solid #444;
-            font-size: 0.8rem;
+        /* Sidebar */
+        .sidebar-heading {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+        }
+        .sidebar-section {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-section:first-child {
+            padding-top: 0;
+        }
+        .assignee-lock {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .avatar {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--accent-pink);
+            display: inline-block;
+            text-align: center;
+            line-height: 20px;
+            font-size: 11px;
+            color: #fff;
+            font-weight: bold;
         }
 
-        @keyframes pulse {
-            0% { transform: rotate(-45deg) scale(1); }
-            50% { transform: rotate(-45deg) scale(1.05); }
-            100% { transform: rotate(-45deg) scale(1); }
+        /* Success Overlay Alert */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .overlay-content {
+            background-color: #161b22;
+            border: 1px solid var(--accent-pink);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0px 0px 20px rgba(255, 123, 144, 0.2);
+        }
+        .overlay-content h2 {
+            color: var(--accent-pink);
+            margin-top: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="heart-shape">
-        <div class="content">
-            <h2>Hi Danni,</h2>
-            <p>"I know I'm not man of my words, I know I'm being irresponsible and I'm sorry that I broke your trust, I won't expect if you're going to respond to this or not but I want you to know I'm really sorry for my actions."</p>
-            <p class="signature">— I'm Hans sending an apology letter for you po <3</p>
+    
+    <!-- Header -->
+    <div class="repo-header">
+        <svg height="16" viewBox="0 0 16 16" width="16" style="fill: var(--text-muted); vertical-align: middle; margin-right: 4px;"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 11-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"></path></svg>
+        <a href="#">danni</a> / <a href="#" class="repo-name">send-cute-pics</a>
+        <span class="label-public">Public</span>
+    </div>
+
+    <!-- Title Info -->
+    <div class="pr-title-container">
+        <h1 class="pr-title">Requesting immediate upload of cute photos <span>#1</span></h1>
+        <div style="margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span class="status-badge">
+                <svg height="16" viewBox="0 0 16 16" width="16" style="fill: currentcolor; vertical-align: middle; margin-right: 4px;"><path d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113.75 1.723v6.054a2.251 2.251 0 11-1.5 0V4.973A2.256 2.256 0 011.5 3.25zm10.75 9.25a.75.75 0 100 1.5.75.75 0 000-1.5zm2.25-.75a2.25 2.25 0 11-3.75-1.723V4.973a2.251 2.251 0 111.5 0v6.054c.83.313 1.433 1.03 1.5 1.889z"></path></svg>
+                Open
+            </span>
+            <span class="status-meta">
+                <strong>An admirer</strong> wants to merge <code>100-new-memories</code> into <code>danni:main</code>
+            </span>
         </div>
     </div>
 
-    <div class="btn-group">
-        <button class="btn-accept" onclick="respond('accepted')">Apology accepted and reply to the chat</button>
-        <button class="btn-ignore" onclick="respond('ignored')">Never mind</button>
+    <!-- Main Content Layout -->
+    <div class="main-content">
+        
+        <!-- Left Side: Conversation -->
+        <div>
+            <!-- Comment 1 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <strong>admirer</strong> commented just now
+                </div>
+                <div class="timeline-body">
+                    <p>Hi Danni! ✨</p>
+                    <p>This repository code base is currently lacking severe visual assets. Requesting your prettiest/cutest selfies to patch this feature deficit immediately.</p>
+                    <p><strong>Benefits of merging this request:</strong></p>
+                    <ul>
+                        <li>Instant mood booster</li>
+                        <li>Guaranteed beautiful smiles</li>
+                        <li>Documentation of accurate cuteness levels</li>
+                    </ul>
+                    <p>Please review and approve below.</p>
+                </div>
+            </div>
+
+            <!-- Action Box / Merge Status -->
+            <div class="merge-box">
+                <div class="merge-icon">
+                    <!-- Git branch icon -->
+                    <svg height="24" viewBox="0 0 24 24" width="24"><path d="M13 19.25c0 .966-.784 1.75-1.75 1.75s-1.75-.784-1.75-1.75.784-1.75 1.75-1.75 1.75.784 1.75 1.75zm6-12.5c0 .966-.784 1.75-1.75 1.75s-1.75-.784-1.75-1.75.784-1.75 1.75-1.75 1.75.784 1.75 1.75zm-12 0c0 .966-.784 1.75-1.75 1.75S3.5 7.716 3.5 6.75 4.284 5 5.25 5 7 5.784 7 6.75zm4.25-1V18h1.5V5.75h-1.5z"></path></svg>
+                </div>
+                <div class="merge-message">
+                    <h3>This branch has no conflicts with the base branch</h3>
+                    <p>Merging will automatically unlock access to the cutest gallery folder.</p>
+                    <button class="btn-merge" id="acceptBtn">
+                        <svg height="16" viewBox="0 0 16 16" width="16" style="fill: currentcolor;"><path d="M11.28 3.22a.75.75 0 00-1.06 0L5 8.44 3.28 6.72a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.06 0l5.75-5.75a.75.75 0 000-1.06z"></path></svg>
+                        Accept Request & Send Pics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Metadata Sidebar -->
+        <div>
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Assignees</div>
+                <div class="assignee-lock">
+                    <span class="avatar">D</span>
+                    <strong>danni</strong>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Labels</div>
+                <div style="margin-top: 4px;">
+                    <span style="background-color: #ff7b90; color: #000; padding: 2px 8px; font-size: 12px; font-weight: 600; border-radius: 2em;">high-priority</span>
+                    <span style="background-color: #79c0ff; color: #000; padding: 2px 8px; font-size: 12px; font-weight: 600; border-radius: 2em; margin-left: 4px;">urgent ✨</span>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-heading">Reviewers</div>
+                <div style="font-size: 14px; color: var(--text-muted);">Required (1)</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Success Modal Overlay -->
+<div class="overlay" id="successOverlay">
+    <div class="overlay-content">
+        <h2>🎉 Pull Request Approved!</h2>
+        <p>Changes successfully deployed. Your local admirer is waiting eagerly in chat for the incoming payload files (the pictures)! 📸💖</p>
+        <button class="btn-merge" onclick="closeOverlay()" style="background-color: var(--accent-pink);">Close</button>
     </div>
 </div>
 
 <script>
-    function respond(type) {
-        if (type === 'accepted') {
-            alert("Thank you, Danni. I'll be waiting for your chat.");
-        } else {
-            alert("I understand. Thank you for reading it anyway.");
-        }
+    const acceptBtn = document.getElementById('acceptBtn');
+    const overlay = document.getElementById('successOverlay');
+
+    acceptBtn.addEventListener('click', () => {
+        overlay.style.display = 'flex';
+    });
+
+    function closeOverlay() {
+        overlay.style.display = 'none';
     }
 </script>
 
